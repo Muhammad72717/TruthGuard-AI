@@ -1,0 +1,29 @@
+[
+    {
+        "variant": "Full Article",
+        "accuracy": 0.999482580200069,
+        "precision_fake": 0.999236641221374,
+        "recall_fake": 0.9996181748759069,
+        "f1_fake": 0.9994273716358084,
+        "macro_f1": 0.9994777254592444,
+        "roc_auc_fake": 0.9999876888722179
+    },
+    {
+        "variant": "Headline Only",
+        "accuracy": 0.4674025526043463,
+        "precision_fake": 0.4588957055214724,
+        "recall_fake": 0.9996181748759069,
+        "f1_fake": 0.6290245074483422,
+        "macro_f1": 0.342629613137374,
+        "roc_auc_fake": 0.8974297488013466
+    },
+    {
+        "variant": "Body Only",
+        "accuracy": 0.9982752673335633,
+        "precision_fake": 0.9961962723469,
+        "recall_fake": 1.0,
+        "f1_fake": 0.9980945121951219,
+        "macro_f1": 0.9982596064441268,
+        "roc_auc_fake": 0.9999829445839505
+    }
+]

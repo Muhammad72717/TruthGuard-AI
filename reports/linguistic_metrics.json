@@ -1,0 +1,34 @@
+{
+    "model": "Linguistic Features + Logistic Regression",
+    "dataset": "Validation",
+    "feature_names": [
+        "word_count",
+        "sentence_count",
+        "avg_word_length",
+        "avg_sentence_length",
+        "exclamation_count",
+        "question_count",
+        "uppercase_ratio",
+        "digit_ratio",
+        "pronoun_ratio",
+        "modal_ratio",
+        "hedge_ratio",
+        "sentiment_lexicon_balance"
+    ],
+    "accuracy": 0.8456364263539151,
+    "precision_fake": 0.843974461292897,
+    "recall_fake": 0.8075601374570447,
+    "f1_fake": 0.8253658536585365,
+    "macro_f1": 0.8435282366731873,
+    "roc_auc_fake": 0.9192308343665673,
+    "confusion_matrix": [
+        [
+            2115,
+            504
+        ],
+        [
+            391,
+            2788
+        ]
+    ]
+}

@@ -1,0 +1,8 @@
+{
+  "training_records": 27057,
+  "validation_original": 5798,
+  "validation_retained": 5795,
+  "test_original": 5798,
+  "test_retained": 5793,
+  "policy": "Preserve training; exclude evaluation bodies seen in earlier splits. Test excludes bodies in original validation as well."
+}

@@ -1,0 +1,54 @@
+{
+    "model": "BERT-base-uncased",
+    "experiment": "BERT-only",
+    "dataset": "Validation",
+    "training_records": 27057,
+    "validation_records": 5798,
+    "epochs": 1,
+    "batch_size": 4,
+    "max_length": 128,
+    "training_loss": 0.019310979387056563,
+    "accuracy": 0.9996550534667127,
+    "precision_fake": 0.9992369324685234,
+    "recall_fake": 1.0,
+    "f1_fake": 0.999618320610687,
+    "macro_f1": 0.9996518286502145,
+    "roc_auc_fake": 0.9999917125091027,
+    "confusion_matrix": [
+        [
+            2619,
+            0
+        ],
+        [
+            2,
+            3177
+        ]
+    ],
+    "classification_report": {
+        "fake": {
+            "precision": 0.9992369324685234,
+            "recall": 1.0,
+            "f1-score": 0.999618320610687,
+            "support": 2619.0
+        },
+        "real": {
+            "precision": 1.0,
+            "recall": 0.9993708713431897,
+            "f1-score": 0.999685336689742,
+            "support": 3179.0
+        },
+        "accuracy": 0.9996550534667127,
+        "macro avg": {
+            "precision": 0.9996184662342618,
+            "recall": 0.9996854356715948,
+            "f1-score": 0.9996518286502145,
+            "support": 5798.0
+        },
+        "weighted avg": {
+            "precision": 0.9996553166842123,
+            "recall": 0.9996550534667127,
+            "f1-score": 0.9996550650251947,
+            "support": 5798.0
+        }
+    }
+}

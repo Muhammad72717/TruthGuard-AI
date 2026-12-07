@@ -1,0 +1,4 @@
+model,records,original_accuracy,modified_accuracy,accuracy_drop_pp,original_macro_f1,modified_macro_f1,prediction_flips,mean_probability_change
+BERT,100,1.0,1.0,0.0,1.0,1.0,0,0.0012007956633544837
+Linguistic,100,0.86,0.86,0.0,0.8579545454545454,0.8579545454545454,0,0.002611994743347168
+DecisionFusion,100,1.0,1.0,0.0,1.0,1.0,0,0.00013262977524210374

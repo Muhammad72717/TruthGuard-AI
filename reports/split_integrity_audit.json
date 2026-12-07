@@ -1,0 +1,145 @@
+{
+  "splits": {
+    "train": {
+      "records": 27057,
+      "file_sha256": "b3725d5e8a679bb187a1c7daac7a66f43f579ba4b4ccedf8664d78cb894eaf97",
+      "labels": {
+        "real": 14836,
+        "fake": 12221
+      },
+      "empty_bodies": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_body_rows": 8,
+      "markers_by_label": {
+        "fake": {
+          "reuters_anywhere": {
+            "count": 152,
+            "percent": 1.2438
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 2,
+            "percent": 0.0164
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 26,
+            "percent": 0.2127
+          }
+        },
+        "real": {
+          "reuters_anywhere": {
+            "count": 14807,
+            "percent": 99.8045
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 14716,
+            "percent": 99.1912
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 14,
+            "percent": 0.0944
+          }
+        }
+      }
+    },
+    "validation": {
+      "records": 5798,
+      "file_sha256": "347eec22d6616bd6e748d357e09e0393a9c0702eb09bb54a28b7cc358b6fa21d",
+      "labels": {
+        "real": 3179,
+        "fake": 2619
+      },
+      "empty_bodies": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_body_rows": 1,
+      "markers_by_label": {
+        "fake": {
+          "reuters_anywhere": {
+            "count": 31,
+            "percent": 1.1837
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 0,
+            "percent": 0.0
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 3,
+            "percent": 0.1145
+          }
+        },
+        "real": {
+          "reuters_anywhere": {
+            "count": 3175,
+            "percent": 99.8742
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 3151,
+            "percent": 99.1192
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 2,
+            "percent": 0.0629
+          }
+        }
+      }
+    },
+    "test": {
+      "records": 5798,
+      "file_sha256": "f30d7c8c75d1c1ac7adf068e3b2e718051673ac259a0352ccd1da32142a06b0b",
+      "labels": {
+        "real": 3179,
+        "fake": 2619
+      },
+      "empty_bodies": 0,
+      "duplicate_full_rows": 0,
+      "duplicate_body_rows": 0,
+      "markers_by_label": {
+        "fake": {
+          "reuters_anywhere": {
+            "count": 26,
+            "percent": 0.9927
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 1,
+            "percent": 0.0382
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 6,
+            "percent": 0.2291
+          }
+        },
+        "real": {
+          "reuters_anywhere": {
+            "count": 3175,
+            "percent": 99.8742
+          },
+          "reuters_parenthetical_first_300_chars": {
+            "count": 3160,
+            "percent": 99.4023
+          },
+          "associated_press_marker_first_300_chars": {
+            "count": 2,
+            "percent": 0.0629
+          }
+        }
+      }
+    }
+  },
+  "overlap": {
+    "train_vs_validation": {
+      "full_unique_overlap": 0,
+      "body_unique_overlap": 2,
+      "title_unique_overlap": 75
+    },
+    "train_vs_test": {
+      "full_unique_overlap": 0,
+      "body_unique_overlap": 3,
+      "title_unique_overlap": 86
+    },
+    "validation_vs_test": {
+      "full_unique_overlap": 0,
+      "body_unique_overlap": 2,
+      "title_unique_overlap": 18
+    }
+  },
+  "limitations": "Exact normalized text overlap only; repeated headlines do not establish leakage. Publisher marker counts do not prove model reliance. Near duplicates, temporal and cross-source generalization require additional checks."
+}

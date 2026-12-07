@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Intelligence | TruthGuard AI</title>
+<link rel="icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/css/analytics.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+<div class="brand">
+<img src="/static/favicon.svg" alt="TruthGuard logo">
+<div>TruthGuard<small>AI INTELLIGENCE</small></div>
+</div>
+
+<div class="nav-label">WORKSPACE</div>
+
+<nav>
+<a class="nav-link" href="/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10L12 3l9 7v11H3zM9 21v-7h6v7"/></svg> News Detector</a>
+<a class="nav-link active" href="/analytics"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V7M17 16V4"/></svg> Research Analytics</a>
+<a class="nav-link" href="#performance"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> Model Performance</a>
+<a class="nav-link" href="#robustness"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L21 6v6c0 5-4 9-9 11-5-2-9-6-9-11V6zM7 12l3 3 7-7"/></svg> Robustness Testing</a>
+<a class="nav-link" href="#visualizations"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Research Figures</a>
+<a class="nav-link" href="#methodology"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> Methodology</a>
+</nav>
+
+<div class="online">
+<span class="dot"></span> Local application online
+</div>
+
+</aside>
+
+<main class="main">
+
+<section class="hero">
+<div class="eyebrow">ACADEMIC RESEARCH / EXPLAINABLE NLP</div>
+<h1>Research Intelligence Dashboard</h1>
+<p>Explore the experimental performance, robustness and
+explainability of our transformer-based fake news
+detection framework.</p>
+<a href="/"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10L12 3l9 7v11H3zM9 21v-7h6v7"/></svg> Open News Detector</a>
+</section>
+
+<div class="stats">
+<div class="card">
+<div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V7M17 16V4"/></svg></div>
+<strong>99.95%</strong>
+<p>Hybrid test accuracy</p>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></svg></div>
+<strong>5,793</strong>
+<p>Filtered test articles</p>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></div>
+<strong>4</strong>
+<p>Evaluated models</p>
+</div>
+
+<div class="card">
+<div class="card-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg></div>
+<strong>12</strong>
+<p>Linguistic features</p>
+</div>
+</div>
+
+<section id="performance">
+<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4M12 16V7M17 16V4"/></svg> Model Performance</h2>
+<div class="panel">
+<table>
+<thead><tr>
+<th>Model</th><th>Accuracy</th>
+<th>Fake Precision</th><th>Fake Recall</th>
+<th>Macro F1</th><th>ROC-AUC</th>
+</tr></thead>
+<tbody>
+
+    <tr>
+    <td>TF-IDF + LR</td>
+    <td>98.74%
+    <div class="performance-bar">
+    <i style="width:98.7399%"></i></div></td>
+    <td>99.19%</td>
+    <td>98.01%</td>
+    <td>98.73%</td>
+    <td>0.999036</td>
+    </tr>
+    
+    <tr>
+    <td>Linguistic + LR</td>
+    <td>86.17%
+    <div class="performance-bar">
+    <i style="width:86.1730%"></i></div></td>
+    <td>85.60%</td>
+    <td>83.41%</td>
+    <td>86.01%</td>
+    <td>0.930696</td>
+    </tr>
+    
+    <tr>
+    <td>BERT</td>
+    <td>99.95%
+    <div class="performance-bar">
+    <i style="width:99.9482%"></i></div></td>
+    <td>99.92%</td>
+    <td>99.96%</td>
+    <td>99.95%</td>
+    <td>0.999988</td>
+    </tr>
+    
+    <tr class="highlight">
+    <td>Proposed Fusion</td>
+    <td>99.95%
+    <div class="performance-bar">
+    <i style="width:99.9482%"></i></div></td>
+    <td>99.92%</td>
+    <td>99.96%</td>
+    <td>99.95%</td>
+    <td>0.999942</td>
+    </tr>
+    
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="robustness">
+<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L21 6v6c0 5-4 9-9 11-5-2-9-6-9-11V6zM7 12l3 3 7-7"/></svg> Robustness Evaluation</h2>
+<p>Paired Reuters marker-removal experiment on
+100 internal test articles.</p>
+<div class="panel">
+<table>
+<thead><tr>
+<th>Model</th>
+<th>Original accuracy</th>
+<th>Modified accuracy</th>
+<th>Prediction flips</th>
+<th>Mean score change</th>
+</tr></thead>
+<tbody>
+{% for r in robustness %}
+<tr>
+<td>{{ r.model }}</td>
+<td>{{ "%.2f"|format(r.original_accuracy*100) }}%</td>
+<td>{{ "%.2f"|format(r.modified_accuracy*100) }}%</td>
+<td><span class="pill">{{ r.prediction_flips }}</span></td>
+<td>{{ "%.4f"|format(r.mean_probability_change*100) }} pp</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="visualizations">
+<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Experimental Visualizations</h2>
+<p>Select a category or click an image to enlarge it.</p>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All Figures</button>
+<button class="filter" data-filter="performance">Performance</button>
+<button class="filter" data-filter="confusion">Confusion Matrices</button>
+<button class="filter" data-filter="curves">ROC &amp; PR Curves</button>
+<button class="filter" data-filter="dataset">Dataset &amp; Bias</button>
+</div>
+
+<div class="figures">
+{% for figure in figures %}
+<div class="figure" data-file="{{ figure.file }}">
+<h3>{{ figure.title }}</h3>
+<img src="{{ url_for('static',filename='research/'+figure.file) }}"
+alt="{{ figure.title }}" loading="lazy">
+
+<div class="figure-actions">
+<button class="expand">Enlarge Figure</button>
+<a href="{{ url_for('static',filename='research/'+figure.file) }}"
+download>Download PNG</a>
+</div>
+</div>
+{% endfor %}
+</div>
+</section>
+
+<section id="methodology">
+<h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> Research Methodology</h2>
+<div class="panel">
+<h3>Explainable Decision-Level Fusion</h3>
+<p>The framework combines predictions from a fine-tuned
+BERT contextual classifier and a logistic regression
+classifier using twelve engineered linguistic features.</p>
+<p>A trained logistic regression meta-classifier combines
+the two fake-class probabilities into the final prediction.</p>
+<h3>Explainability</h3>
+<p>Contextual token occlusion, linguistic feature
+perturbation and fusion contribution analysis provide
+insight into model behaviour.</p>
+<h3>Experimental finding</h3>
+<p>The hybrid classifier matches standalone BERT in
+test accuracy while incorporating linguistic information.
+It showed lower mean probability change during the
+limited Reuters marker-removal experiment.</p>
+</div>
+</section>
+
+<div class="notice">
+<strong>Research limitations</strong>
+<p>The system is a dataset-trained text classifier, not
+an independent fact-checking service. High internal test
+accuracy does not establish reliable real-world detection.
+Publisher bias, near-duplicate articles and external
+generalization remain limitations. The robustness
+experiment only assesses one particular modification.</p>
+</div>
+
+<footer>
+TruthGuard AI | Explainable Transformer-Based Fake News Detection
+</footer>
+
+</main>
+
+<div class="modal" id="modal" role="dialog"
+aria-label="Enlarged research figure">
+<button id="close-modal">Close X</button>
+<img id="modal-image" alt="Enlarged research figure">
+</div>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const figures = document.querySelectorAll(".figure");
+
+function category(file){
+    if(file.includes("confusion")) return "confusion";
+    if(file.includes("curves")) return "curves";
+    if(file.includes("dataset") || file.includes("bias"))
+        return "dataset";
+    return "performance";
+}
+
+filters.forEach(button=>{
+    button.addEventListener("click",()=>{
+        filters.forEach(b=>b.classList.remove("active"));
+        button.classList.add("active");
+        figures.forEach(figure=>{
+            figure.hidden =
+                button.dataset.filter !== "all" &&
+                category(figure.dataset.file) !== button.dataset.filter;
+        });
+    });
+});
+
+const modal = document.getElementById("modal");
+
+function openFigure(img){
+    document.getElementById("modal-image").src = img.src;
+    modal.classList.add("open");
+}
+
+figures.forEach(figure=>{
+    const img = figure.querySelector("img");
+    img.addEventListener("click",()=>openFigure(img));
+    figure.querySelector(".expand").addEventListener(
+        "click",()=>openFigure(img)
+    );
+});
+
+function closeFigure(){modal.classList.remove("open")}
+
+document.getElementById("close-modal").onclick = closeFigure;
+
+modal.addEventListener("click",e=>{
+    if(e.target === modal) closeFigure();
+});
+
+document.addEventListener("keydown",e=>{
+    if(e.key === "Escape") closeFigure();
+});
+</script>
+
+</body>
+</html>

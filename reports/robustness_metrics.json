@@ -1,0 +1,41 @@
+{
+    "experiment": "Reuters marker removal",
+    "sample_size": 100,
+    "random_seed": 42,
+    "limitations": "Small internal test sample; not external validation.",
+    "results": [
+        {
+            "model": "BERT",
+            "records": 100,
+            "original_accuracy": 1.0,
+            "modified_accuracy": 1.0,
+            "accuracy_drop_pp": 0.0,
+            "original_macro_f1": 1.0,
+            "modified_macro_f1": 1.0,
+            "prediction_flips": 0,
+            "mean_probability_change": 0.0012007956633544837
+        },
+        {
+            "model": "Linguistic",
+            "records": 100,
+            "original_accuracy": 0.86,
+            "modified_accuracy": 0.86,
+            "accuracy_drop_pp": 0.0,
+            "original_macro_f1": 0.8579545454545454,
+            "modified_macro_f1": 0.8579545454545454,
+            "prediction_flips": 0,
+            "mean_probability_change": 0.002611994743347168
+        },
+        {
+            "model": "DecisionFusion",
+            "records": 100,
+            "original_accuracy": 1.0,
+            "modified_accuracy": 1.0,
+            "accuracy_drop_pp": 0.0,
+            "original_macro_f1": 1.0,
+            "modified_macro_f1": 1.0,
+            "prediction_flips": 0,
+            "mean_probability_change": 0.00013262977524210374
+        }
+    ]
+}

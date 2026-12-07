@@ -1,0 +1,30 @@
+{
+  "evaluation": "Five-fold out-of-fold stacking on existing validation predictions; not independent test",
+  "records": 5795,
+  "excluded_training_body_overlap": 3,
+  "accuracy": 0.9996548748921484,
+  "macro_f1": 0.9996516098809811,
+  "precision_fake": 0.9992360580595875,
+  "recall_fake": 1.0,
+  "f1_fake": 0.9996178830722201,
+  "roc_auc_fake": 0.9999232828587452,
+  "confusion_matrix_fake_real": [
+    [
+      2616,
+      0
+    ],
+    [
+      2,
+      3177
+    ]
+  ],
+  "input_order": [
+    "bert_probability_fake",
+    "linguistic_probability_fake"
+  ],
+  "coefficients": [
+    10.276339423905872,
+    2.1550324491770927
+  ],
+  "intercept": -6.37023654083445
+}

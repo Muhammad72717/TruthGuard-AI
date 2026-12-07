@@ -1,0 +1,48 @@
+{
+    "model": "BERT-base-uncased",
+    "evaluation": "Independent Test",
+    "test_records": 5798,
+    "accuracy": 0.999482580200069,
+    "precision_fake": 0.999236641221374,
+    "recall_fake": 0.9996181748759069,
+    "f1_fake": 0.9994273716358084,
+    "macro_f1": 0.9994777254592444,
+    "roc_auc_fake": 0.9999876888722179,
+    "confusion_matrix": [
+        [
+            2618,
+            1
+        ],
+        [
+            2,
+            3177
+        ]
+    ],
+    "classification_report": {
+        "fake": {
+            "precision": 0.999236641221374,
+            "recall": 0.9996181748759069,
+            "f1-score": 0.9994273716358084,
+            "support": 2619.0
+        },
+        "real": {
+            "precision": 0.999685336689742,
+            "recall": 0.9993708713431897,
+            "f1-score": 0.9995280792826805,
+            "support": 3179.0
+        },
+        "accuracy": 0.999482580200069,
+        "macro avg": {
+            "precision": 0.999460988955558,
+            "recall": 0.9994945231095482,
+            "f1-score": 0.9994777254592444,
+            "support": 5798.0
+        },
+        "weighted avg": {
+            "precision": 0.999482657588042,
+            "recall": 0.999482580200069,
+            "f1-score": 0.9994825888847574,
+            "support": 5798.0
+        }
+    }
+}
