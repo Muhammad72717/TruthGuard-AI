@@ -1,116 +1,322 @@
-# TruthGuard AI — Explainable Transformer-Based Fake News Detection
+﻿<div align="center">
 
-A local Flask application for an academic NLP project. It combines BERT contextual representations with engineered linguistic features, compares classical baselines, and provides token-occlusion explanations.
+# 🛡️ TruthGuard AI
 
-## Important research limitation
-This system classifies linguistic patterns learned from its training dataset. It does **not** independently verify claims against authoritative sources and must not be described as a fact-checking authority. The displayed score is a model probability, not the probability that a claim is objectively true.
+### Explainable Transformer-Based Fake News Detection System
 
-## 1. Environment
+**Detect • Analyse • Explain**
 
-Recommended: Python 3.10 or 3.11. A GPU is helpful but not mandatory. First create and activate a virtual environment:
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![BERT](https://img.shields.io/badge/BERT-Transformers-yellow?style=for-the-badge)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask)
+![Scikit Learn](https://img.shields.io/badge/Scikit_Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![XAI](https://img.shields.io/badge/Explainable_AI-6366F1?style=for-the-badge)
 
-### Windows PowerShell
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+**Natural Language Processing | Machine Learning | Deep Learning | Explainable AI**
+
+</div>
+
+---
+
+## 📌 Project Overview
+
+TruthGuard AI is an explainable NLP-based fake news
+detection system that combines transformer-based
+contextual representations and engineered linguistic
+features to classify news articles as REAL or FAKE.
+
+The framework integrates a fine-tuned BERT model,
+traditional machine learning classifiers and
+decision-level fusion with an interactive web application.
+
+## 🎯 Project Objectives
+
+- Implement transformer-based fake news classification.
+- Extract meaningful linguistic features.
+- Compare traditional and deep learning approaches.
+- Integrate contextual and linguistic predictions.
+- Explain model decisions using interpretable methods.
+- Investigate model robustness and dataset bias.
+- Develop an interactive research dashboard.
+
+## ✨ Key Features
+
+- Fine-tuned BERT contextual classifier.
+- TF-IDF and Logistic Regression baseline.
+- Twelve engineered linguistic features.
+- Decision-level hybrid fusion.
+- Token occlusion explanations.
+- Linguistic feature contribution analysis.
+- Model confidence visualization.
+- Comparative research analytics.
+- Confusion matrices and ROC curves.
+- Publisher-marker robustness testing.
+- Responsive web interface.
+
+## 🖥️ Application Screenshots
+
+### 1. News Detector Homepage
+
+![Homepage](screenshots/homepage.png)
+
+### 2. Fake News Classification
+
+![Prediction](screenshots/prediction.png)
+
+### 3. Explainable AI
+
+![Explainability](screenshots/explainability.png)
+
+### 4. Research Analytics Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[News Headline and Article] --> B[Text Preprocessing]
+
+    B --> C[BERT Tokenizer]
+    B --> D[Linguistic Feature Extraction]
+    B --> E[TF-IDF Vectorization]
+
+    C --> F[Fine-Tuned BERT]
+    D --> G[Logistic Regression]
+    E --> H[TF-IDF Baseline]
+
+    F --> I[BERT Class Probability]
+    G --> J[Linguistic Class Probability]
+
+    I --> K[Decision-Level Fusion]
+    J --> K
+
+    K --> L[Fake or Real Prediction]
+
+    F --> M[Token Occlusion]
+    G --> N[Linguistic Contributions]
+    K --> O[Fusion Contributions]
+
+    L --> P[Flask Web Application]
+    M --> P
+    N --> P
+    O --> P
+
+    H --> Q[Comparative Evaluation]
+    F --> Q
+    G --> Q
+    K --> Q
+
+    Q --> R[Research Analytics Dashboard]
 ```
 
-### macOS / Linux
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+## 📊 Experimental Results
 
-The first training run downloads `bert-base-uncased` from Hugging Face, so internet access is needed once unless the model is already cached.
+Evaluation on 5,793 filtered held-out test records.
 
-## 2. Dataset
+| Model | Accuracy | Precision | Recall | Macro F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| TF-IDF + LR | 98.74% | 99.19% | 98.01% | 98.73% | 0.999036 |
+| Linguistic + LR | 86.17% | 85.60% | 83.41% | 86.01% | 0.930696 |
+| BERT | 99.95% | 99.92% | 99.96% | 99.95% | 0.999988 |
+| Decision Fusion | 99.95% | 99.92% | 99.96% | 99.95% | 0.999942 |
 
-Use a properly licensed, documented dataset such as the ISOT Fake News dataset, subject to checking its source, terms, label definitions and provenance. Obtain the CSV files from the dataset's official/research distribution. Do not assume every item labelled "fake" is objectively false.
+Precision and recall refer to the FAKE class.
 
-Place the data in `data/` and create `data/news.csv` with these columns:
+The proposed decision-fusion model matched BERT's
+reported test accuracy and macro F1, while incorporating
+an additional linguistic prediction stream.
 
-- `title` — headline (may be blank)
-- `text` — article body
-- `label` — `fake` or `real` (also accepts 0/1 if 0=fake and 1=real)
+It did not outperform standalone BERT on these metrics.
 
-Example:
-```csv
-title,text,label
-"Example headline","Example article body...",real
-"Another headline","Another article body...",fake
-```
+### Accuracy Comparison
 
-If the source provides separate Fake and True CSV files, combine them into `news.csv` and add the `label` column accordingly. Remove duplicate articles and inspect class balance before training. Keep the original data and record its source in your report.
+![Accuracy](reports/figures/01_accuracy_comparison.png)
 
-## 3. Train and evaluate
+### ROC Curves
 
-```bash
-python train.py --data data/news.csv --epochs 2 --batch-size 8 --max-length 256
-```
+![ROC](reports/figures/04_roc_curves.png)
 
-For a CPU-only computer:
-```bash
-python train.py --data data/news.csv --epochs 1 --batch-size 2 --max-length 128
-```
+### Fusion Confusion Matrix
 
-The script:
-- cleans and validates records;
-- makes a stratified train/validation/test split;
-- trains TF-IDF + Logistic Regression and linguistic-feature Logistic Regression baselines;
-- fine-tunes BERT with a fused linguistic-feature branch;
-- saves the best model and tokenizer;
-- writes `reports/metrics.json` and `reports/test_predictions.csv`.
+![Confusion Matrix](reports/figures/03_confusion_matrix_DecisionFusion.png)
 
-Do not report results until training has completed. Use the held-out test set only for final evaluation.
+## 🔍 Explainable Artificial Intelligence
 
-## 4. Run the localhost application
+TruthGuard AI provides three complementary forms
+of model interpretation:
 
-```bash
-python app.py
-```
-Open `http://127.0.0.1:5000` in your browser. Stop the server with Ctrl+C.
+### Contextual Explanation
 
-## 5. Project structure
+Token occlusion measures changes in model predictions
+when selected textual segments are masked.
+
+### Linguistic Explanation
+
+Engineered linguistic features provide insight into
+writing style, punctuation, sentiment and text structure.
+
+### Fusion Explanation
+
+The decision-level meta-classifier exposes the
+contributions of the BERT and linguistic prediction streams.
+
+These explanations describe model behaviour rather than
+independently proving whether a news claim is true.
+
+## 🧪 Robustness Evaluation
+
+A paired Reuters-marker-removal experiment was conducted
+using 100 existing test articles.
+
+| Model | Original Accuracy | Modified Accuracy | Prediction Flips |
+|---|---:|---:|---:|
+| BERT | 100% | 100% | 0 |
+| Linguistic | 86% | 86% | 0 |
+| Decision Fusion | 100% | 100% | 0 |
+
+This experiment evaluates sensitivity to one specific
+text modification and does not establish external
+or cross-source generalization.
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| PyTorch | Deep learning |
+| BERT | Contextual text representations |
+| Hugging Face Transformers | Transformer implementation |
+| Scikit-learn | Machine learning classifiers |
+| Pandas | Dataset processing |
+| NumPy | Numerical operations |
+| Matplotlib | Research visualizations |
+| Flask | Web application |
+| Waitress | WSGI application server |
+| HTML, CSS, JavaScript | User interface |
+
+## 📁 Project Structure
 
 ```text
-truthguard_ai/
-├── app.py
-├── train.py
-├── model.py
+TruthGuard-AI/
+├── app_decision.py
+├── bert_model.py
 ├── features.py
+├── prepare_dataset.py
+├── split_dataset.py
+├── train_baseline.py
+├── train_linguistic.py
+├── train_bert.py
+├── train_decision_fusion.py
+├── evaluate_all_models.py
+├── evaluate_robustness.py
+├── generate_research_figures.py
+├── audit_split_integrity.py
 ├── requirements.txt
-├── data/
-│   └── news.csv                 # add your licensed dataset
-├── models/                      # generated after training
-├── reports/                     # generated after training
+├── PROJECT_INSTRUCTIONS.md
 ├── templates/
-│   └── index.html
-└── static/
-    ├── css/style.css
-    └── js/app.js
+├── static/
+├── screenshots/
+├── reports/
+└── README.md
 ```
 
-## 6. Academic experiments to report
+## ⚙️ Installation
 
-1. TF-IDF + Logistic Regression.
-2. Linguistic features + Logistic Regression.
-3. BERT-only ablation (recommended additional experiment).
-4. BERT + linguistic feature fusion (proposed model).
+Clone the repository:
 
-Report accuracy, precision, recall, F1 (macro and per-class), confusion matrix and ROC-AUC where applicable. Compare all models on the same held-out test records. Include class-wise results and limitations.
+```bash
+git clone https://github.com/Muhammad72717/TruthGuard-AI.git
+cd TruthGuard-AI
+```
 
-## 7. Explainability
+Create a virtual environment:
 
-The web application uses token occlusion: it masks selected words and observes how the model score changes. This is a model-behaviour explanation, not proof that a word is inherently deceptive. The linguistic feature vector is also shown for transparency.
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
-## 8. Troubleshooting
+Install dependencies:
 
-- `Model not found`: train the model first using `train.py`.
-- Hugging Face download errors: check internet/proxy access and retry.
-- Out of memory: reduce `--batch-size` to 2 and `--max-length` to 128.
-- Windows multiprocessing issues: this project uses a straightforward single-process data loader.
-- Very high test scores: investigate duplicate leakage, source/publisher leakage, time leakage and dataset artifacts before interpreting performance.
+```powershell
+pip install -r requirements.txt
+pip install waitress
+```
+
+### Dataset and Model Requirements
+
+The original datasets and trained model checkpoints
+are excluded from this public repository.
+
+Before running inference, obtain the required dataset
+under its applicable usage terms and train the models,
+or restore compatible existing model artifacts.
+
+Review PROJECT_INSTRUCTIONS.md and the training scripts
+for the expected file paths and configurations.
+
+## 🚀 Running the Application
+
+Once all required trained models are available:
+
+```powershell
+python app_decision.py
+```
+
+### Application URLs
+
+| Page | URL |
+|---|---|
+| News Detector | http://127.0.0.1:5000 |
+| Research Analytics | http://127.0.0.1:5000/analytics |
+
+The application runs locally and does not require
+model retraining during normal inference.
+
+## ⚠️ Research Limitations
+
+- The dataset contains strong publisher-label associations.
+- High internal test accuracy does not guarantee
+  real-world fake news detection performance.
+- External and cross-source generalization require
+  additional evaluation.
+- Model confidence is not a verified probability of
+  factual truth.
+- The application is a research prototype, not an
+  independent fact-checking service.
+
+## 🔮 Future Work
+
+- Cross-source and cross-topic evaluation.
+- External dataset validation.
+- Retrieval-augmented claim verification.
+- Multilingual fake news detection.
+- Improved probability calibration.
+- Explanation faithfulness evaluation.
+
+## 👨‍💻 Project Contributors
+
+- Muhammad Murtaza
+- Izaz Akbar
+
+**University of Engineering and Technology, Mardan**
+
+Natural Language Processing — Semester 7 Project
+
+## 📬 Connect
+
+GitHub: [Muhammad72717](https://github.com/Muhammad72717)
+
+---
+
+<div align="center">
+
+### TruthGuard AI
+
+**Combining Natural Language Processing, Machine Learning and Explainable AI**
+
+⭐ Star this repository if you find the project interesting.
+
+</div>
