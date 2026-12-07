@@ -16,3 +16,24 @@ models/
 *.safetensors
 *.joblib
 *.pkl
+
+# Project backups
+*_backup_*/
+*_backup.py
+*_backup.js
+
+# Private academic documents
+*.docx
+/TruthGuard*.pdf
+
+# Internal audit and dataset-derived content
+project_audit.txt
+DEMO_ARTICLES.md
+reports/*predictions.csv
+reports/bert_shortcut_audit.csv
+
+# Trained models and datasets
+models/
+data/
+*.pt
+*.zip
